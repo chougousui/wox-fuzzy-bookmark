@@ -1,0 +1,33 @@
+{
+  "Id": "a7f3c8e2-4b91-4d6e-9f2a-8c1e5b7d3a04",
+  "TriggerKeywords": ["b"],
+  "Name": "Fuzzy Bookmark",
+  "Description": "多浏览器类 fzf 模糊书签搜索 (Brave / Chrome / Edge / Firefox)",
+  "Author": "choug",
+  "Version": "0.1.0",
+  "MinWoxVersion": "2.4.5",
+  "Runtime": "python",
+  "Entry": "wox_fuzzy_bookmark.py",
+  "Icon": "relative:icon.svg",
+  "SupportedOS": ["windows", "linux", "darwin"],
+  "SettingDefinitions": [
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "browsers",
+        "Label": "Browsers",
+        "Tooltip": "选择书签来源浏览器; 包含 All 时搜索全部浏览器",
+        "DefaultValue": "all",
+        "IsMulti": true,
+        "Options": [
+          { "Label": "All", "Value": "all", "IsSelectAll": true },
+          { "Label": "Brave", "Value": "brave" },
+          { "Label": "Chrome", "Value": "chrome" },
+          { "Label": "Edge", "Value": "edge" },
+          { "Label": "Firefox", "Value": "firefox" }
+        ]
+      },
+      "IsPlatformSpecific": false
+    }
+  ]
+}

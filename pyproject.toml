@@ -1,0 +1,42 @@
+[project]
+name = "wox-fuzzy-bookmark"
+version = "0.1.0"
+description = "Wox v2 多浏览器类 fzf 模糊书签搜索插件"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "purefzf",
+]
+
+[dependency-groups]
+dev = [
+    "wox-plugin",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.9.0",
+    "pre-commit>=4.0.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "S", "B", "A", "Q", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101"]
+
+[tool.ty.terminal]
+# 将所有默认 warn 级别规则视为失败, 自动覆盖新版新增规则
+error-on-warning = true
+
+[tool.ty.rules]
+# 额外开启原参考清单中现已调整为默认 ignore 的规则
+invalid-legacy-positional-parameter = "error"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
