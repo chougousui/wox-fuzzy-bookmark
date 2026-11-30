@@ -30,9 +30,8 @@ build:
     rm -rf dist
     mkdir -p {{dist_dir}}
     cp src/plugin.json src/icon.svg src/*.py {{dist_dir}}/
-    uv pip install --offline --target {{dist_dir}} --no-deps purefzf
-    rm -rf {{dist_dir}}/*.dist-info {{dist_dir}}/__pycache__ {{dist_dir}}/purefzf/__pycache__ {{dist_dir}}/.lock {{dist_dir}}/bin
-    cd {{dist_dir}} && uv run --project {{justfile_directory()}} python -m zipfile -c {{justfile_directory()}}/{{wox_package}} *
+    uv run python -c 'import pathlib, purefzf, shutil; shutil.copytree(pathlib.Path(purefzf.__file__).parent, pathlib.Path("{{dist_dir}}/purefzf"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))'
+    uv run python -c 'import pathlib, shutil; shutil.make_archive("{{dist_dir}}", "zip", "{{dist_dir}}"); pathlib.Path("{{dist_dir}}.zip").replace("{{wox_package}}")'
 
 # 依次执行规范检查, 类型检查, 格式化, 单元测试与构建
 all: lint typecheck fmt test build
